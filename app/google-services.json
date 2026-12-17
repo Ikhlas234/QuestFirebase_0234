@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "119197029849",
+    "project_id": "praktikum14-34b2e",
+    "storage_bucket": "praktikum14-34b2e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119197029849:android:dbf1f758aa2899aceef5c8",
+        "android_client_info": {
+          "package_name": "com.ikhlas.praktikum14"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAoMDQc3ZGBZmSatwvvCTbNrXQCUj43HRE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
