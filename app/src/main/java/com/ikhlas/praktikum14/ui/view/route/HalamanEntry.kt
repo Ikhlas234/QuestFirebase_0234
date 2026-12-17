@@ -73,3 +73,37 @@ fun EntrySiswaScreen(
     }
 }
 
+@Composable
+fun EntrySiswaBody(
+    uiStateSiswa: UIStateSiswa,
+    onNamaChange: (String) -> Unit,
+    onAlamatChange: (String) -> Unit,
+    onTelponChange: (String) -> Unit,
+    onSaveClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_large)),
+        modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium))
+    ) {
+        FormTambahSiswa(
+            detailSiswa = uiStateSiswa.detailSiswa,
+            onNamaChange = onNamaChange,
+            onAlamatChange = onAlamatChange,
+            onTelponChange = onTelponChange,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Button(
+            onClick = {
+                println("DEBUG_SISWA: Button clicked directly, isEntryValid = ${uiStateSiswa.isEntryValid}")
+                onSaveClick()
+            },
+            enabled = true,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(stringResource(R.string.btn_submit))
+        }
+    }
+}
+
