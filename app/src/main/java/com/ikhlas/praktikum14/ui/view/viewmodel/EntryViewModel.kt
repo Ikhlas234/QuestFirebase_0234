@@ -42,3 +42,22 @@ class EntryViewModel(private val repositorySiswa: RepositorySiswa): ViewModel() 
         updateUiState(updated)
     }
 
+    /* Fungsi untuk menyimpan data yang di-entry */
+    suspend fun addSiswa(): Boolean {
+        println("DEBUG_SISWA: addSiswa called, isEntryValid=${uiStateSiswa.isEntryValid}, detail=${uiStateSiswa.detailSiswa}")
+        return if (uiStateSiswa.isEntryValid) {
+            try {
+                repositorySiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
+                println("DEBUG_SISWA: postDataSiswa success")
+                true
+            } catch (e: Exception) {
+                println("DEBUG_SISWA: postDataSiswa failed: ${e.message}")
+                e.printStackTrace()
+                false
+            }
+        } else {
+            println("DEBUG_SISWA: addSiswa rejected because isEntryValid is false")
+            false
+        }
+    }
+}
